@@ -4,9 +4,39 @@
       xmlns:f="jakarta.faces.core"
       xmlns:h="jakarta.faces.html">
 <f:view>
-  <h:head></h:head>
-  <h:body>
+    <h:head>App Users</h:head>
+    <h:body>
+        <h2>Skapa Appuser</h2>
 
-  </h:body>
+        <h:form>
+            <h:outputLabel value="Användarnamn:"/>
+            <h:inputText value="#{appUserBean.username}"/>
+
+            <br/>
+
+            <h:outputLabel value="Lösenord"/>
+            <h:inputSecret value="#{appUserBean.password}"/>
+
+            <br/>
+
+            <h:commandButton value="Spara"
+                             action="#{appUserBean.saveAppUser}"/>
+        </h:form>
+
+        <h2>Alla Appusers</h2>
+
+        <h:dataTable value="#{appUserBean.appUsers}" var="user" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{user.id}
+            </h:column>
+
+            <h:column>
+                <f:facet name="header">Användarnamn</f:facet>
+                #{user.username}
+            </h:column>
+        </h:dataTable>
+
+    </h:body>
 </f:view>
 </html>
